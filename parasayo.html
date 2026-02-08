@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #ffdde1, #ee9ca7);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* CARD DESIGN */
+.card {
+    background: white;
+    padding: 40px 20px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 320px;
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* TEXT ELEMENTS - Guaranteed Top Layer */
+h2, #message {
+    position: relative; 
+    z-index: 100;      
+    pointer-events: none; 
+    color: #ff4d6d;
+}
+
+h2 { font-size: 22px; margin-bottom: 20px; }
+#message { font-weight: bold; font-size: 18px; min-height: 60px; margin-top: 10px; line-height: 1.4; }
+
+/* BUTTON CONTAINER */
+#btnContainer {
+    position: relative;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: transform 0.2s ease, font-size 0.2s ease;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+    position: relative;
+    z-index: 10; 
+}
+
+.no {
+    background: #ccc;
+    color: #666;
+    position: relative;
+    z-index: 11;
+    transition: 0.1s;
+}
+
+/* FULLSCREEN BOUQUET */
+#bouquet {
+    display: none;
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #fff0f3;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#bouquet img {
+    width: 90%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 20px;
+}
+
+#bouquet h3 {
+    font-size: 2.2rem;
+    color: #ff4d6d;
+    margin: 20px 0;
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="mainCard">
+    <h2 id="question">Do you want a bouquet? 🌸</h2>
+
+    <div id="btnContainer">
+        <button class="yes" id="yesBtn" onclick="showBouquet()">Yes</button>
+        <button class="no" id="noBtn" onclick="sayNo()">No</button>
+    </div>
+
+    <p id="message"></p>
+</div>
+
+<div id="bouquet">
+    <img src="https://i.pinimg.com/736x/8b/c0/d6/8bc0d6ab815d0c8119a947a933e07c8e.jpg">
+    <h3>For you, Pretty Chi 💐</h3>
+    <button onclick="location.reload()" style="background:#ffb3c1; color:white; font-size:12px; margin-top:10px;">Try Again</button>
+</div>
+
+<script>
+let yesScale = 1;
+let fontSize = 16;
+let noClickCount = 0;
+
+function sayNo() {
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const msg = document.getElementById("message");
+
+    noClickCount++;
+
+    // --- FIXED MESSAGE LOGIC ---
+    if (noClickCount === 1) {
+        msg.innerText = "ayaw mo talaga?";
+    } 
+    else if (noClickCount === 1 || noClickCount === 2) {
+        msg.innerText = "bulaklak na oh ayaw mo parin?";
+    } 
+    else if (noClickCount === 2 || noClickCount === 3) {
+        msg.innerText = "ayaw mo talaga?, tatapon ko to!";
+    } 
+    else if (noClickCount >= 4) {
+        msg.innerText = "ayaw talaga ha, hahampas ko sayo to!";
+    }
+
+    // --- GROW YES BUTTON ---
+    yesScale += 0.1; 
+    fontSize += 4;
+    yesBtn.style.transform = `scale(${yesScale})`;
+    yesBtn.style.fontSize = `${fontSize}px`;
+
+    // --- MOVE NO BUTTON ---
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function showBouquet() {
+    document.getElementById("bouquet").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
